@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: userservice-redis
+  namespace: default
+  labels:
+    app: userservice-redis
+spec:
+  clusterIP: None
+  selector:
+    app: userservice-redis
+  ports:
+    - port: 6379
+      targetPort: 6379

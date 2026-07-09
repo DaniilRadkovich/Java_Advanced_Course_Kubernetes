@@ -1,0 +1,33 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - apps/apigateway/configmap.yaml
+  - apps/apigateway/service.yaml
+  - apps/apigateway/deployment.yaml
+  - apps/authservice/configmap.yaml
+  - apps/authservice/service.yaml
+  - apps/authservice/deployment.yaml
+  - apps/orderservice/configmap.yaml
+  - apps/orderservice/service.yaml
+  - apps/orderservice/deployment.yaml
+  - apps/paymentservice/configmap.yaml
+  - apps/paymentservice/service.yaml
+  - apps/paymentservice/deployment.yaml
+  - apps/userservice/configmap.yaml
+  - apps/userservice/service.yaml
+  - apps/userservice/deployment.yaml
+  - dbs/kafka/service.yaml
+  - dbs/kafka/statefulset.yaml
+  - dbs/mongodb/service.yaml
+  - dbs/mongodb/statefulset.yaml
+  - dbs/postgres/authservice-postgres/service.yaml
+  - dbs/postgres/authservice-postgres/statefulset.yaml
+  - dbs/postgres/orderservice-postgres/service.yaml
+  - dbs/postgres/orderservice-postgres/statefulset.yaml
+  - dbs/postgres/userservice-postgres/service.yaml
+  - dbs/postgres/userservice-postgres/statefulset.yaml
+  - dbs/redis/service.yaml
+  - dbs/redis/statefulset.yaml
+  - ingress/ingress.yaml
+  - secretvariables/secrets.yaml

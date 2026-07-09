@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: apigateway
+  namespace: default
+  labels:
+    app: apigateway
+data:
+  SERVER_PORT: "8080"
+  SPRING_PROFILES_ACTIVE: docker
