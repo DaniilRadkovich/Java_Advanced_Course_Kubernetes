@@ -15,9 +15,26 @@ spec:
       labels:
         app: userservice
     spec:
+      initContainers:
+        - name: wait-for-postgres
+          image: postgres:15-alpine
+          command:
+            - sh
+            - -c
+            - |
+              until pg_isready -h userservice-postgres -p 5432 -U "$POSTGRES_USER"; do
+                echo "Waiting for PostgreSQL..."
+                sleep 2
+              done
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: project-secrets
+                  key: POSTGRES_USER
       containers:
         - name: userservice
-          image: userservice:latest
+          image: userservice:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8082
@@ -80,29 +97,29 @@ spec:
             httpGet:
               path: /actuator/health
               port: 8082
-            initialDelaySeconds: 30
-            periodSeconds: 10
+            periodSeconds: 5
             timeoutSeconds: 5
-            failureThreshold: 30
+            failureThreshold: 36
           readinessProbe:
             httpGet:
               path: /actuator/health/readiness
               port: 8082
-            initialDelaySeconds: 5
             periodSeconds: 10
+            timeoutSeconds: 3
             failureThreshold: 3
           livenessProbe:
             httpGet:
               path: /actuator/health/liveness
               port: 8082
-            initialDelaySeconds: 5
-            periodSeconds: 10
+            initialDelaySeconds: 60
+            periodSeconds: 15
+            timeoutSeconds: 5
             failureThreshold: 3
           resources:
             requests:
-              memory: 256Mi
-              cpu: 100m
+              cpu: "200m"
+              memory: "256Mi"
             limits:
-              memory: 512Mi
-              cpu: 400m
+              cpu: "1000m"
+              memory: "768Mi"
 

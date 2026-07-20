@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: apigateway
-          image: apigateway:latest
+          image: apigateway:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
@@ -38,31 +38,31 @@ spec:
                   key: INTERNAL_KEY
           startupProbe:
             httpGet:
-              path: /actuator/health/liveness
+              path: /actuator/health
               port: 8080
-            initialDelaySeconds: 30
-            periodSeconds: 10
+            periodSeconds: 5
             timeoutSeconds: 5
-            failureThreshold: 18
+            failureThreshold: 24
           readinessProbe:
             httpGet:
               path: /actuator/health/readiness
               port: 8080
-            initialDelaySeconds: 5
             periodSeconds: 10
+            timeoutSeconds: 3
             failureThreshold: 3
           livenessProbe:
             httpGet:
               path: /actuator/health/liveness
               port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
+            initialDelaySeconds: 60
+            periodSeconds: 15
+            timeoutSeconds: 5
             failureThreshold: 3
           resources:
             requests:
-              memory: 256Mi
-              cpu: 100m
+              cpu: "200m"
+              memory: "256Mi"
             limits:
-              memory: 512Mi
-              cpu: 400m
+              cpu: "1000m"
+              memory: "768Mi"
 

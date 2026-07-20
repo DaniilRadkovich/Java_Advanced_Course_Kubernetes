@@ -8,3 +8,4 @@ metadata:
 data:
   SERVER_PORT: "8080"
   SPRING_PROFILES_ACTIVE: docker
+  AUTH_SERVICE_URL: http://authservice:8081

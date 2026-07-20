@@ -70,6 +70,13 @@ spec:
               port: 9092
             periodSeconds: 10
             initialDelaySeconds: 20
+          resources:
+            requests:
+              cpu: "300m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
   volumeClaimTemplates:
     - metadata:
         name: data
@@ -80,3 +87,5 @@ spec:
         resources:
           requests:
             storage: 1Gi
+
+
