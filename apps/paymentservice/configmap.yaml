@@ -8,3 +8,4 @@ metadata:
 data:
   SERVER_PORT: "8084"
   SPRING_PROFILES_ACTIVE: docker
+  KAFKA_BOOTSTRAP_SERVERS: kafka:9092

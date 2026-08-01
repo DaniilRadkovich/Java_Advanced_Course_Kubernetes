@@ -37,40 +37,31 @@ spec:
             - name: data
               mountPath: /data/db
           startupProbe:
-            exec:
-              command:
-                - sh
-                - -c
-                - mongosh --quiet --eval "db.adminCommand('ping').ok"
-            initialDelaySeconds: 20
-            periodSeconds: 10
-            timeoutSeconds: 10
+            tcpSocket:
+              port: 27017
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 3
             failureThreshold: 30
           readinessProbe:
-            exec:
-              command:
-                - sh
-                - -c
-                - mongosh --quiet --eval "db.adminCommand('ping').ok"
-            initialDelaySeconds: 20
-            periodSeconds: 10
-            timeoutSeconds: 10
+            tcpSocket:
+              port: 27017
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
           livenessProbe:
-            exec:
-              command:
-                - sh
-                - -c
-                - mongosh --quiet --eval "db.adminCommand('ping').ok"
-            initialDelaySeconds: 60
+            tcpSocket:
+              port: 27017
             periodSeconds: 20
-            timeoutSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           resources:
             requests:
-              cpu: "150m"
+              cpu: "250m"
               memory: "256Mi"
             limits:
-              cpu: "500m"
-              memory: "1Gi"
+              cpu: "1000m"
+              memory: "512Mi"
   volumeClaimTemplates:
     - metadata:
         name: data
