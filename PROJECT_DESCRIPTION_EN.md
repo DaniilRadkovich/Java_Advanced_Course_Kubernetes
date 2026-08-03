@@ -270,3 +270,45 @@ Background-process logs are in `kubernetes/logs/`. To stop: `pkill -f 'kubectl p
 - Cards are created for a user by an admin; a client cannot create a card on their own.
 - Order creation (and therefore the payment events) is admin-only; a client can only "pay" an order with the button.
 - `POST /api/v1/auth/validate` is open inside authservice, but through the gateway it is reachable only with a token (`anyExchange().authenticated()`).
+
+---
+
+## 10. Load Testing
+
+Tool — **k6** (`brew install k6`). Scripts live in `kubernetes/loadtest/`:
+
+| File | Purpose |
+|---|---|
+| `smoke.js` | Smoke test covering all endpoint groups (auth, users, items, orders, payments) + write flow (order → Kafka → payment). ~2 VUs |
+| `load.js` | Ramp test 10→200 VUs with a batch of 9 GET requests + a write stream |
+| `limit.js` | Limit measurement; parametrized via `VUS`/`DURATION`/`BASE` |
+| `limit-matrix.js` | Matrix of VU levels (20/40/80/120) in a single run |
+
+### Methodology notes
+- Almost every endpoint requires a JWT; in `setup()` k6 registers a new user and logs in as the admin (`Sid`).
+- For fair measurements k6 runs **inside the cluster** (a `grafana/k6` pod targeting `http://apigateway:8080`) — a local `kubectl port-forward` is itself a bottleneck and breaks under high concurrency (`Timeout occurred`).
+- Tokens are generated once in `setup()` and reused by all VUs.
+
+### Results (read-only, batch of 9 endpoints, 2 gateway replicas)
+
+| VUs | RPS | avg | med | p(95) | max | errors |
+|---|---|---|---|---|---|---|
+| 20 | 144 | 421 ms | 351 ms | 1.0 s | 2.1 s | 0% |
+| 40 | 193 | 646 ms | 546 ms | 1.5 s | 3.3 s | 0% |
+| 80 | 215 | 1.06 s | 653 ms | 3.0 s | 7.9 s | 0% |
+| 120 | 227 | 1.47 s | 768 ms | 4.2 s | 11.4 s | 0% |
+| 160 | 241 | 1.70 s | 812 ms | 5.0 s | 13.7 s | 0% |
+
+### Conclusions
+- **Throughput ceiling ≈ 230–240 req/s** — from ~80 VUs onward it stops growing while latency grows linearly (CPU saturation).
+- **No errors even at 160 VUs** — graceful degradation (requests queue up; the app does not crash).
+- **Comfort zone:** ≤40 VUs (p95 < 1.5 s); already at 80 VUs p95 ≈ 3 s.
+- **Bottleneck — host CPU:** all services and databases share one minikube (Docker driver) on the laptop. Hottest under load: orderservice (joins + Kafka + WebClient), gateway, userservice (Postgres + Redis), paymentservice (Mongo + random.org). Databases are lightly loaded.
+- Write flow (order → Kafka → payment): 5/5 in the smoke test; in the heavy ramp test 94% of orders + 100% of payments (3 order failures at peak).
+- `kubectl top` shows ~120–180m CPU on gateway/orderservice/userservice under load; no restarts or errors.
+
+### Scaling recommendations
+1. Horizontal scaling — more `orderservice`/`gateway` replicas, enable HPA.
+2. Add CPU requests/limits to the manifests (currently the pods run without limits).
+3. Cache hot reads: the `/items` catalog and the `/payments/summary` aggregation (userservice already has a Redis cache).
+4. For production-accurate numbers — run on a multi-node cluster.

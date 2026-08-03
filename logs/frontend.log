@@ -2,53 +2,10 @@
 > frontend@0.0.0 dev
 > vite
 
+1:55:00 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+Port 5173 is in use, trying another one...
 
-  VITE v8.2.0  ready in 1022 ms
+  VITE v8.2.0  ready in 825 ms
 
-  ➜  Local:   http://localhost:5173/
+  ➜  Local:   http://localhost:5174/
   ➜  Network: use --host to expose
-2:59:16 PM [vite] changed tsconfig file detected: /Users/user/Documents/Default Project/frontend/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
-2:59:16 PM [vite] vite.config.ts changed, restarting server...
-2:59:16 PM [vite] (client) page reload index.html
-2:59:16 PM [vite] (client) hmr update /src/App.tsx
-2:59:16 PM [vite] (client) hmr update /src/components/CardVisual.tsx
-2:59:16 PM [vite] (client) hmr update /src/components/Guards.tsx
-2:59:16 PM [vite] (client) hmr update /src/components/layout/AppShell.tsx
-2:59:16 PM [vite] (client) hmr update /src/components/ui/Avatar.tsx
-2:59:16 PM [vite] (client) hmr update /src/components/ui/Badge.tsx
-2:59:16 PM [vite] (client) hmr update /src/components/ui/Button.tsx
-2:59:16 PM [vite] (client) hmr update /src/components/ui/Card.tsx
-2:59:16 PM [vite] (client) hmr update /src/components/ui/ConfirmDialog.tsx
-2:59:16 PM [vite] (client) hmr update /src/components/ui/DataTable.tsx
-2:59:16 PM [vite] (client) hmr update /src/components/ui/Input.tsx
-2:59:16 PM [vite] (client) hmr update /src/components/ui/Modal.tsx
-2:59:16 PM [vite] (client) hmr update /src/components/ui/Spinner.tsx
-2:59:16 PM [vite] (client) hmr update /src/components/ui/StatCard.tsx
-2:59:16 PM [vite] (client) hmr update /src/components/ui/StatusBadge.tsx
-2:59:16 PM [vite] (client) hmr update /src/state/AuthContext.tsx, /src/pages/Register.tsx, /src/pages/app/Dashboard.tsx, /src/pages/app/ClientLayout.tsx, /src/pages/app/Profile.tsx, /src/pages/Catalog.tsx, /src/pages/app/Payments.tsx, /src/pages/app/Cards.tsx, /src/pages/app/Orders.tsx, /src/pages/admin/AdminLayout.tsx, /src/pages/admin/AdminDashboard.tsx, /src/pages/admin/Orders.tsx, /src/pages/admin/Users.tsx, /src/pages/admin/Cards.tsx, /src/pages/admin/Items.tsx, /src/pages/admin/Payments.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/Register.tsx, /src/pages/app/Dashboard.tsx, /src/pages/app/Profile.tsx, /src/pages/Catalog.tsx, /src/pages/app/Payments.tsx, /src/pages/app/Orders.tsx, /src/pages/Login.tsx, /src/pages/admin/AdminDashboard.tsx, /src/pages/admin/Orders.tsx, /src/pages/admin/Users.tsx, /src/pages/admin/Cards.tsx, /src/pages/admin/Items.tsx, /src/pages/admin/Payments.tsx, /src/pages/app/ClientLayout.tsx, /src/pages/app/Cards.tsx, /src/pages/admin/AdminLayout.tsx
-2:59:16 PM [vite] (client) hmr update /src/state/AuthContext.tsx, /src/pages/Login.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/app/Dashboard.tsx, /src/pages/app/ClientLayout.tsx, /src/pages/app/Profile.tsx, /src/pages/Catalog.tsx, /src/pages/app/Payments.tsx, /src/pages/app/Cards.tsx, /src/pages/app/Orders.tsx, /src/pages/admin/AdminLayout.tsx, /src/pages/admin/AdminDashboard.tsx, /src/pages/admin/Orders.tsx, /src/pages/admin/Users.tsx, /src/pages/admin/Cards.tsx, /src/pages/admin/Items.tsx, /src/pages/admin/Payments.tsx
-2:59:16 PM [vite] (client) page reload src/main.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/Catalog.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/Landing.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/Login.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/Register.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/admin/AdminDashboard.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/admin/AdminLayout.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/admin/Cards.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/admin/Items.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/admin/Orders.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/admin/Payments.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/admin/Users.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/app/Cards.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/app/ClientLayout.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/app/Dashboard.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/app/Orders.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/app/Payments.tsx
-2:59:16 PM [vite] (client) hmr update /src/pages/app/Profile.tsx
-2:59:16 PM [vite] (client) hmr update /src/state/AuthContext.tsx
-2:59:16 PM [vite] (client) hmr update /src/state/ThemeContext.tsx
-2:59:16 PM [vite] (client) hmr update /src/state/ToastContext.tsx
-2:59:16 PM [vite] (client) hmr update /src/styles/global.css
-2:59:17 PM [vite] server restarted.
