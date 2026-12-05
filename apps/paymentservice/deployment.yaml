@@ -1,0 +1,111 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paymentservice
+  namespace: default
+  labels:
+    app: paymentservice
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 0
+  selector:
+    matchLabels:
+      app: paymentservice
+  template:
+    metadata:
+      labels:
+        app: paymentservice
+    spec:
+      initContainers:
+        - name: wait-for-mongodb
+          image: mongo:8.0
+          command:
+            - sh
+            - -c
+            - |
+              until mongosh "$SPRING_DATA_MONGODB_URI" --eval "db.runCommand({ ping: 1 })" >/dev/null 2>&1; do
+                echo "Waiting for MongoDB..."
+                sleep 2
+              done
+          env:
+            - name: SPRING_DATA_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: project-secrets
+                  key: SPRING_DATA_MONGODB_URI
+        - name: wait-for-kafka
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              until nc -z kafka 9092; do
+                echo "Waiting for Kafka..."
+                sleep 2
+              done
+              
+              echo "Kafka is reachable."
+      containers:
+        - name: paymentservice
+          image: paymentservice:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8084
+              name: http
+          envFrom:
+            - configMapRef:
+                name: paymentservice
+          env:
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: project-secrets
+                  key: JWT_SECRET
+            - name: INTERNAL_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: project-secrets
+                  key: INTERNAL_KEY
+            - name: SPRING_DATA_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: project-secrets
+                  key: SPRING_DATA_MONGODB_URI
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              valueFrom:
+                secretKeyRef:
+                  name: project-secrets
+                  key: SPRING_KAFKA_BOOTSTRAP_SERVERS
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8084
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8084
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8084
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "384Mi"
+            limits:
+              cpu: "2000m"
+              memory: "768Mi"
+

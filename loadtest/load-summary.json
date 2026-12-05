@@ -1,0 +1,151 @@
+{
+    "metrics": {
+        "iterations": {
+            "count": 297,
+            "rate": 1.9237142374965133
+        },
+        "http_req_blocked": {
+            "avg": 0.3835064319566686,
+            "min": 0.002,
+            "med": 0.009,
+            "max": 30.608,
+            "p(90)": 0.7207000000000002,
+            "p(95)": 0.98435
+        },
+        "data_received": {
+            "count": 7316950,
+            "rate": 47392.99962979836
+        },
+        "iteration_duration": {
+            "avg": 24194.771789222217,
+            "min": 374.907622,
+            "med": 22081.861169,
+            "max": 60017.642669,
+            "p(90)": 47225.971205600006,
+            "p(95)": 56515.956392
+        },
+        "http_req_waiting": {
+            "med": 797.8175,
+            "max": 60001.588,
+            "p(90)": 31054.368400000003,
+            "p(95)": 38899.231449999934,
+            "avg": 7249.542307379825,
+            "min": 53.24
+        },
+        "data_sent": {
+            "rate": 8693.400659445355,
+            "count": 1342164
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 4548.473481495202,
+            "min": 54.137,
+            "med": 724.0219999999999,
+            "max": 59702.826,
+            "p(90)": 16679.1461,
+            "p(95)": 26001.391099999983
+        },
+        "http_req_duration": {
+            "p(90)": 31093.4661,
+            "p(95)": 41048.2085,
+            "avg": 7386.493083953965,
+            "min": 54.137,
+            "med": 840.9485,
+            "max": 60001.616
+        },
+        "vus": {
+            "min": 0,
+            "max": 202,
+            "value": 1
+        },
+        "http_req_connecting": {
+            "min": 0,
+            "med": 0,
+            "max": 30.521,
+            "p(90)": 0.6197000000000003,
+            "p(95)": 0.8290499999999997,
+            "avg": 0.320618483412322
+        },
+        "vus_max": {
+            "value": 202,
+            "min": 202,
+            "max": 202
+        },
+        "http_req_sending": {
+            "p(90)": 0.085,
+            "p(95)": 0.1193499999999999,
+            "avg": 0.06511983750846331,
+            "min": 0.005,
+            "med": 0.03,
+            "max": 13.226
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_receiving": {
+            "avg": 136.88565673662836,
+            "min": 0,
+            "med": 9.479500000000002,
+            "max": 15916.809,
+            "p(90)": 125.4865,
+            "p(95)": 287.4391999999996
+        },
+        "http_req_failed": {
+            "passes": 252,
+            "fails": 2702,
+            "thresholds": {
+                "rate<0.1": false
+            },
+            "value": 0.08530805687203792
+        },
+        "http_reqs": {
+            "count": 2954,
+            "rate": 19.133507937928282
+        },
+        "checks": {
+            "passes": 2039,
+            "fails": 232,
+            "value": 0.8978423601937473
+        }
+    },
+    "setup_data": {
+        "itemId": 2,
+        "itemPrice": 1999.99,
+        "userId": "ef432e31-429c-47f6-a920-c2f75c4f4d35",
+        "userToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJrNmxvYWRfMTc4NTc1NTkzMzc5NSIsImlkIjoiZWY0MzJlMzEtNDI5Yy00N2Y2LWE5MjAtYzJmNzVjNGY0ZDM1Iiwicm9sZSI6IlVTRVIiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzg1NzU1OTM1LCJleHAiOjE3ODU3NTk1MzV9.3MEY9Ba6tnJFo9axERzppEj7YgvjUolrpwF907HsorA",
+        "adminToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJTaWQiLCJpZCI6ImI4YzQzZWU1LWQxMWUtNDY3Ni05ZTdhLTM2NTk1ZjA4NDcyOCIsInJvbGUiOiJBRE1JTiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3ODU3NTU5MzUsImV4cCI6MTc4NTc1OTUzNX0.h2RNBaHkv5hp_nkSz-XrvGtgdq3c2WxpqAIWOWIbm7w"
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "create order 2xx": {
+                    "id": "0fdb7765b2a2db2e66900f8e42911d52",
+                    "passes": 54,
+                    "fails": 3,
+                    "name": "create order 2xx",
+                    "path": "::create order 2xx"
+                },
+                "create payment 2xx": {
+                    "passes": 54,
+                    "fails": 0,
+                    "name": "create payment 2xx",
+                    "path": "::create payment 2xx",
+                    "id": "4b3a49e1cd67e5d1ae4c04d5810d58c9"
+                },
+                "read 2xx": {
+                    "name": "read 2xx",
+                    "path": "::read 2xx",
+                    "id": "f86cff3c146b14574f30a812b6e94ae5",
+                    "passes": 1931,
+                    "fails": 229
+                }
+            }
+    }
+}

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: authservice
+  namespace: default
+  labels:
+    app: authservice
+data:
+  SERVER_PORT: "8081"
+  SPRING_PROFILES_ACTIVE: docker
